@@ -1,0 +1,34 @@
+/* The look of the game: its sky, its letter tiles, its cards and its buttons */
+html:has(.sky) { min-height: 100%; background: linear-gradient(#37c8f3, #43cff2 10%, #69d8ea 31%, #9be3d7 50%, #cbe7bf 66%, #f4e594 82%, #ffdf78); }
+.sky { background: none; }
+.sky main { display: grid; justify-items: center; gap: 1.5rem; max-width: 27rem; padding: 0; background: none; box-shadow: none; text-align: center; }
+.sky p { margin: 0; font-size: 1.125rem; line-height: 1.45; text-wrap: balance; }
+.sky footer { width: 100%; margin: .5rem 0 0; border-top-color: #17325c33; }
+.sky footer a { color: inherit; margin: 0 .4rem; }
+
+.coral { --card: #ff8f85; --low: #fb6a66; --edge: #d64a52; --side: #ffa140; --deep: #dc661c; }
+.yellow { --card: #ffe05a; --low: #ffc03c; --edge: #e0931b; --side: #ff726c; --deep: #d04157; }
+.mint { --card: #94f6c2; --low: #6ce1aa; --edge: #43b385; --side: #3bb8f6; --deep: #1c7fcf; }
+
+/* A letter tile. Its width is one em. */
+.tile { position: relative; flex: none; display: grid; place-items: center; width: 1em; height: 1.1em; border-radius: .24em; background: linear-gradient(var(--side), var(--deep)); box-shadow: 0 .05em .08em #14365a40; }
+.tile::before { content: ""; position: absolute; inset: .055em .055em .165em; border-radius: .19em; background: linear-gradient(#fffef8, #fff2d8); }
+.tile b { position: relative; top: -.08em; font: 700 .7em/1 var(--title); }
+
+/* The name of the game. Its tiles carry the colour of their line and lean a little. */
+.logo { --unit: min(4.4vw, 1.2rem); display: grid; justify-items: center; gap: .7rem; margin: .5rem 0 0; font-size: var(--unit); }
+.logo span { display: flex; gap: .06em; font-size: 4em; }
+.logo span:first-child { font-size: 5.6em; } .logo span:last-child { font-size: 2.85em; }
+.logo .tile { rotate: var(--turn); translate: 0 var(--dip); background: var(--edge); }
+.logo .tile::after { content: ""; position: absolute; inset: 0 0 .1em; border-radius: inherit; background: linear-gradient(var(--card), var(--low)); }
+.logo .tile::before { z-index: 1; } .logo .tile b { z-index: 2; }
+
+.answers { display: grid; gap: .7rem; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
+.answers li { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; margin: 0; padding: .55rem 1rem .8rem .5rem; border-radius: 1.4rem; background: linear-gradient(var(--card), var(--low)); box-shadow: inset 0 -.28rem 0 var(--edge), inset 0 .16rem 0 #ffffff59, 0 .3rem .5rem #12406b2e; font: 600 1.15rem/1.2 var(--title); }
+.answers img { justify-self: center; width: 3.4rem; height: auto; filter: drop-shadow(0 .12rem .12rem #17325c40); }
+.word { display: flex; gap: .1em; margin-top: .3rem; font-size: min(9.5vw, 2.5rem); }
+
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: .35rem 0; padding: 0; list-style: none; }
+.stores li { margin: 0; }
+.btn { display: inline-block; padding: .5em 1.15em .62em; border-radius: .8em; background: linear-gradient(#5bd3fc, #0f88ee); color: #fff; font: 700 min(5.6vw, 1.35rem)/1.1 var(--title); white-space: nowrap; text-decoration: none; text-shadow: 0 .07em 0 #0b60ba, 0 0 .12em #0b60ba; box-shadow: inset 0 -.15em 0 #0b60ba, inset 0 .07em 0 #ffffff73, 0 0 0 .15em #fff, 0 .17em 0 .15em #b8d7e4, 0 .4em .55em #12406b3d; }
+.btn.soon { background: linear-gradient(#fff, #e9f6fc); color: var(--navy); text-shadow: none; box-shadow: inset 0 -.15em 0 #b4d1df, 0 0 0 .15em #fff, 0 .4em .55em #12406b3d; }
